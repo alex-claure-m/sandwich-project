@@ -1,7 +1,8 @@
 package com.example.sandwich.domain.compra;
 
 import com.example.sandwich.domain.PersistenceId;
-import com.example.sandwich.domain.productos.Prodcuto;
+import com.example.sandwich.domain.productos.Producto;
+import com.example.sandwich.domain.productos.Variante;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -41,13 +42,21 @@ public class Item extends PersistenceId {
   @ManyToOne
   @JoinColumn(name="carrito_id")
 	private Carrito unCarritoPorComprador;
-
+/*
   //un item es la referencia a un producto en particular, si no estuviese ITEM la relacion seria entree
   // producto - carrito -> y un producto puede estar en muchos carritos de compras y un carrito de compras tien emuchos productos
   // entonces item rompe esa relacion y aparece en el medio en la que : un producto puede estar ne muchos items
   @OneToOne
   // un producto necesita conocer a su item? no! , por que querria yo que un producto conozca ? por eso UNIDIRECCIONAL
   // pero un ITEM en realidad responde a un producto en si, entonces no es MANY-To-One , sino ONEtoONE
-  private Prodcuto producto;
+  private Producto producto;
+*/
+  //2026, como ya deja de apuntar a producto en si, va a ser itemVariable de producto
+  // xq seran estas las que tendra los precios
+
+
+  @ManyToOne
+  @JoinColumn(name ="variante_id")
+  private Variante variante;
 }
 

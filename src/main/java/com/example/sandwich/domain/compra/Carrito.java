@@ -1,7 +1,6 @@
 package com.example.sandwich.domain.compra;
 
 import com.example.sandwich.domain.PersistenceId;
-import com.example.sandwich.domain.productos.Prodcuto;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
