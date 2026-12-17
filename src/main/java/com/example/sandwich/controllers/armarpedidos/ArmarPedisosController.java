@@ -1,5 +1,7 @@
 package com.example.sandwich.controllers.armarpedidos;
 
+import com.example.sandwich.domain.productos.Categoria;
+import com.example.sandwich.repository.ProductoRepository;
 import com.example.sandwich.services.translate.TraductorService;
 import com.example.sandwich.services.weather.ServicioClimaOpenSource;
 import com.example.sandwich.services.weather.model.Pais;
@@ -18,10 +20,12 @@ import java.io.IOException;
 public class ArmarPedisosController {
 
   private final TraductorService servicioTraduccion;
+  private final ProductoRepository productoRepository;
 
   @Autowired
-  public ArmarPedisosController(TraductorService servicioTraduccion) {
+  public ArmarPedisosController(TraductorService servicioTraduccion, ProductoRepository productoRepository) {
     this.servicioTraduccion = servicioTraduccion;
+    this.productoRepository = productoRepository;
   }
 
   @GetMapping("/sandwich-miga")
@@ -29,6 +33,8 @@ public class ArmarPedisosController {
     if (userdetails != null) {
       model.addAttribute("username", userdetails);
     }
+    model.addAttribute("productos",
+        productoRepository.findByCategoriaAndActivoTrue(Categoria.SANDWICH_MIGA));
   try {
 
     //seteare todo servicio como clima y uno mas si no me equivoco
@@ -56,6 +62,8 @@ public class ArmarPedisosController {
     if (userdetails != null) {
       model.addAttribute("username", userdetails);
     }
+    model.addAttribute("productos",
+        productoRepository.findByCategoriaAndActivoTrue(Categoria.TORTA));
     try {
 
       //seteare todo servicio como clima y uno mas si no me equivoco
@@ -75,6 +83,7 @@ public class ArmarPedisosController {
         IOException e) {
       model.addAttribute("error", "no se pudo obtener datos");
     }
+
     return "torta"; //retorna el nombre de la vista a la cual quiero acceder
   }
 
@@ -83,6 +92,8 @@ public class ArmarPedisosController {
     if (userdetails != null) {
       model.addAttribute("username", userdetails);
     }
+    model.addAttribute("productos",
+        productoRepository.findByCategoriaAndActivoTrue(Categoria.ALFAJOR));
     try {
 
       //seteare todo servicio como clima y uno mas si no me equivoco
@@ -110,6 +121,8 @@ public class ArmarPedisosController {
     if (userdetails != null) {
       model.addAttribute("username", userdetails);
     }
+    model.addAttribute("productos",
+        productoRepository.findByCategoriaAndActivoTrue(Categoria.PAN));
     try {
 
       //seteare todo servicio como clima y uno mas si no me equivoco

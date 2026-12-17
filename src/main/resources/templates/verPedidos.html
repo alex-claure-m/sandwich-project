@@ -21,31 +21,46 @@
         </div>
     </section>
 
-    <div class="contenedor pedido">
-        <!-- ===== lista de items =====
-             (por ahora son datos de ejemplo; cuando el back mande el carrito
-              se reemplazan por un th:each) -->
-        <section class="pedido__items" aria-label="Productos del pedido">
-            <article class="item">
-                <div class="item__icono" aria-hidden="true">🥪</div>
-                <div class="item__info">
-                    <h3>Sándwich de jamón y queso</h3>
-                    <p>Precio unitario: $500</p>
-                </div>
-                <div class="item__cantidad">x2</div>
-                <div class="item__total">$1000</div>
-                <button type="button" class="item__eliminar" aria-label="Eliminar sándwich de jamón y queso">✕</button>
-            </article>
+    <!-- =====================================================
+         EL CARRITO SALE DEL CONTROLLER (nada hardcodeado):
+           ${items} -> lista de Item del carrito
+                       cada item usa: variante.producto.nombre, variante.producto.categoria,
+                       variante.nombre, cantidad, precioUnitario
+           ${total} -> total a pagar (BigDecimal)
+         Si no llega "items" (o viene vacia) se muestra el carrito vacio.
+         ===================================================== -->
+    <th:block th:with="hayItems=${items != null and !items.isEmpty()}">
 
-            <article class="item">
-                <div class="item__icono" aria-hidden="true">🍪</div>
-                <div class="item__info">
-                    <h3>Alfajor de chocolate</h3>
-                    <p>Precio unitario: $300</p>
+    <!-- ===== carrito vacio ===== -->
+    <section th:unless="${hayItems}" class="contenedor carrito-vacio">
+        <div class="carrito-vacio__icono" aria-hidden="true">🛒</div>
+        <h2>Tu carrito está vacío</h2>
+        <p>Todavía no agregaste productos. Elegí sándwiches, tortas, alfajores o pan y van a aparecer acá.</p>
+        <a th:href="@{/armar-pedidos}" class="boton boton--primario boton--grande">Armar pedido</a>
+    </section>
+
+    <!-- ===== carrito con productos ===== -->
+    <div th:if="${hayItems}" class="contenedor pedido">
+        <section class="pedido__items" aria-label="Productos del pedido">
+            <article class="item" th:each="item : ${items}">
+                <div class="item__icono" aria-hidden="true"
+                     th:switch="${item.variante.producto.categoria.name()}">
+                    <span th:case="'SANDWICH_MIGA'">🥪</span>
+                    <span th:case="'TORTA'">🎂</span>
+                    <span th:case="'ALFAJOR'">🍪</span>
+                    <span th:case="*">🍞</span>
                 </div>
-                <div class="item__cantidad">x1</div>
-                <div class="item__total">$300</div>
-                <button type="button" class="item__eliminar" aria-label="Eliminar alfajor de chocolate">✕</button>
+                <div class="item__info">
+                    <h3 th:text="${item.variante.producto.nombre}">Producto</h3>
+                    <p th:text="|${item.variante.nombre} · $ ${#numbers.formatDecimal(item.precioUnitario, 1, 'POINT', 0, 'COMMA')} c/u|">x12 · $ 0 c/u</p>
+                </div>
+                <div class="item__cantidad" th:text="|x${item.cantidad}|">x1</div>
+                <div class="item__total"
+                     th:text="|$ ${#numbers.formatDecimal(item.precioUnitario * item.cantidad, 1, 'POINT', 0, 'COMMA')}|">$ 0</div>
+                <form th:action="@{/carrito/eliminar/{id}(id=${item.id})}" method="post">
+                    <button type="submit" class="item__eliminar"
+                            th:attr="aria-label=|Eliminar ${item.variante.producto.nombre}|">✕</button>
+                </form>
             </article>
 
             <a th:href="@{/armar-pedidos}" class="pedido__agregar">+ Agregar más productos</a>
@@ -55,14 +70,18 @@
         <aside class="resumen">
             <h2>Resumen</h2>
             <dl>
-                <div><dt>Subtotal</dt><dd>$1300</dd></div>
-                <div><dt>Impuestos</dt><dd>$200</dd></div>
-                <div class="resumen__total"><dt>Total a pagar</dt><dd>$1500</dd></div>
+                <div><dt>Productos</dt><dd th:text="${items.size()}">0</dd></div>
+                <div class="resumen__total">
+                    <dt>Total a pagar</dt>
+                    <dd th:text="|$ ${#numbers.formatDecimal(total ?: 0, 1, 'POINT', 0, 'COMMA')}|">$ 0</dd>
+                </div>
             </dl>
             <button type="button" class="boton boton--primario boton--grande boton--bloque">Confirmar pedido</button>
             <a th:href="@{/}" class="boton boton--borde boton--bloque">Volver al inicio</a>
         </aside>
     </div>
+
+    </th:block>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

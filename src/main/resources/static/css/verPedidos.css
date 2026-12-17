@@ -79,6 +79,34 @@
 }
 .pedido__agregar:hover { border-color: var(--naranja); background: var(--blanco); }
 
+/* carrito vacio */
+.carrito-vacio {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    max-width: 520px;
+    margin: 40px auto 72px;
+    padding: 40px 24px;
+    text-align: center;
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+.carrito-vacio__icono {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: var(--crema-oscuro);
+    font-size: 2.4rem;
+}
+.carrito-vacio h2 { margin: 6px 0 0; font-size: 1.5rem; }
+.carrito-vacio p { margin: 0 0 10px; color: var(--gris); }
+
+/* el boton eliminar va dentro de un form: que el form no rompa la grilla */
+.item form { grid-area: eliminar; justify-self: end; margin: 0; }
+
 /* resumen del pedido */
 .resumen {
     display: grid;

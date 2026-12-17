@@ -42,6 +42,21 @@ public class Producto extends PersistenceId {
   @OneToMany(mappedBy = "producto", cascade = CascadeType.ALL, orphanRemoval = true)
   private List<Variante> variantes = new ArrayList<>();
 
+  private String descripcion;
+
+  // SABORES: no cambian el precio, solo son una opcion a elegir (ej: "Jamón y queso", "Atún").
+  // @ElementCollection = una lista de valores simples (String) guardada en su propia tabla,
+  // sin crear una entidad nueva. Tabla producto_sabor con columnas (producto_id, sabor).
+  // Si la lista esta vacia (tortas, pan...), la pagina no muestra el select de sabor.
+  @ElementCollection
+  @CollectionTable(name = "producto_sabor", joinColumns = @JoinColumn(name = "producto_id"))
+  @Column(name = "sabor")
+  private List<String> sabores = new ArrayList<>();
+
+  public void agregarSabores(String... nuevosSabores) {
+    sabores.addAll(List.of(nuevosSabores));
+  }
+
   public void agregarVariante(String nombre, BigDecimal precio) {
     Variante v = new Variante();
     v.setNombre(nombre);

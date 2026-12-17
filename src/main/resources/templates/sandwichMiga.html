@@ -36,20 +36,42 @@
             <th:block th:if="${productos != null and !productos.isEmpty()}">
                 <article class="producto" th:each="producto : ${productos}">
                     <div class="producto__info">
-                        <h3 th:text="${producto.nombre}">Nombre producto</h3>
-                        <span class="producto__precio" th:text="'$ ' + ${producto.precio}">$ 0</span>
+                        <h3 th:text="${producto.nombre}">Sándwich de miga simple</h3>
+                        <p th:if="${producto.descripcion}" th:text="${producto.descripcion}">Descripción</p>
                     </div>
+
                     <form th:action="@{/carrito/agregar}" method="post" class="producto__opciones">
-                        <input type="hidden" name="productoId" th:value="${producto.id}">
+
+                        <!-- PRESENTACION: sale de la base, una opcion por variante -->
+                        <div class="campo">
+                            <label th:for="|variante-${producto.id}|">Presentación</label>
+                            <select th:id="|variante-${producto.id}|" name="varianteId" class="select">
+                                <option th:each="v : ${producto.variantes}"
+                                        th:value="${v.id}"
+                                        th:text="|${v.nombre} — $ ${#numbers.formatDecimal(v.precio, 1, 'POINT', 0, 'COMMA')}|">
+                                    x12 — $ 0
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- SABOR: sale de la base (producto.sabores); si no tiene sabores no se muestra -->
+                        <div class="campo" th:unless="${producto.sabores.isEmpty()}">
+                            <label th:for="|sabor-${producto.id}|">Sabor</label>
+                            <select th:id="|sabor-${producto.id}|" name="sabor" class="select">
+                                <option th:each="sabor : ${producto.sabores}" th:value="${sabor}" th:text="${sabor}">Jamón y queso</option>
+                            </select>
+                        </div>
+
                         <div class="campo campo--contador">
-                            <span class="campo__titulo">Cantidad</span>
+                            <span class="campo__titulo">Cantidad de packs</span>
                             <div class="contador">
                                 <button type="button" data-paso="-1" aria-label="Restar uno">−</button>
                                 <input type="number" name="cantidad" value="1" min="1" max="99" aria-label="Cantidad">
                                 <button type="button" data-paso="1" aria-label="Sumar uno">+</button>
                             </div>
                         </div>
-                        <button type="submit" class="boton boton--primario">Agregar al carrito</button>
+
+                        <button type="submit" class="boton boton--primario">Agregar</button>
                     </form>
                 </article>
             </th:block>
