@@ -1,0 +1,118 @@
+/* =========================================================
+   MIS PEDIDOS - solo lo propio de esta pagina.
+   ========================================================= */
+
+.pedido {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 28px;
+    padding-bottom: 56px;
+}
+
+.pedido__items { display: grid; gap: 14px; align-content: start; }
+
+/* cada producto del pedido */
+.item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+        "icono info eliminar"
+        "icono cantidad total";
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 4px;
+    padding: 16px;
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+.item__icono {
+    grid-area: icono;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--crema-oscuro);
+    font-size: 1.6rem;
+}
+.item__info { grid-area: info; }
+.item__info h3 { margin: 0; font-size: 1.1rem; }
+.item__info p { margin: 2px 0 0; color: var(--gris); font-size: .88rem; }
+.item__cantidad {
+    grid-area: cantidad;
+    justify-self: start;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--masa);
+    color: var(--tostado);
+    font-weight: 700;
+    font-size: .9rem;
+}
+.item__total { grid-area: total; font-weight: 700; font-size: 1.1rem; }
+.item__eliminar {
+    grid-area: eliminar;
+    justify-self: end;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--gris);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+.item__eliminar:hover { background: #F3E3E0; color: var(--rojo); }
+
+.pedido__agregar {
+    display: block;
+    padding: 16px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--naranja-oscuro);
+    text-decoration: none;
+    border: 2px dashed var(--borde);
+    border-radius: var(--radio);
+    transition: border-color .2s, background .2s;
+}
+.pedido__agregar:hover { border-color: var(--naranja); background: var(--blanco); }
+
+/* resumen del pedido */
+.resumen {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding: 22px;
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+.resumen h2 { margin: 0 0 4px; font-size: 1.4rem; }
+.resumen dl { margin: 0 0 8px; }
+.resumen dl div {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--borde);
+    color: var(--gris);
+}
+.resumen dd { margin: 0; font-weight: 700; color: var(--cafe); }
+.resumen__total { border-bottom: none !important; font-size: 1.15rem; }
+.resumen__total dt { color: var(--cafe); font-weight: 700; }
+.resumen__total dd { color: var(--naranja-oscuro); }
+
+@media (min-width: 640px) {
+    .item {
+        grid-template-columns: auto 1fr auto auto auto;
+        grid-template-areas: "icono info cantidad total eliminar";
+        column-gap: 18px;
+    }
+    .item__total { min-width: 80px; text-align: right; }
+}
+
+@media (min-width: 960px) {
+    .pedido { grid-template-columns: 1fr 340px; align-items: start; padding-top: 36px; }
+    .resumen { position: sticky; top: 92px; }
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!--
+  FRAGMENTOS COMPARTIDOS
+  Se escriben una sola vez y se reutilizan en todas las plantillas con:
+    <div th:replace="~{fragments/layout :: navbar('inicio')}"></div>
+  Si cambias algo aca, cambia en todo el sitio.
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <!-- fuentes + css base: se incluye dentro del <head> de cada pagina -->
+    <th:block th:fragment="recursos">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/css/base.css}">
+        <script th:src="@{/js/navbar.js}" defer></script>
+    </th:block>
+</head>
+<body>
+
+<!-- ================= LOGO (svg propio) ================= -->
+<svg th:fragment="logo" class="marca__logo" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M6 50 L32 10 L58 50 Z" fill="#F4D9A6" stroke="#8A5A2B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M13 44 L32 15 L51 44" fill="none" stroke="#E8A13A" stroke-width="3"/>
+    <path d="M16 47 Q24 41 32 47 T48 47" fill="none" stroke="#6BA34A" stroke-width="3" stroke-linecap="round"/>
+</svg>
+
+<!-- ================= ICONO CARRITO ================= -->
+<svg th:fragment="icono-carrito" viewBox="0 0 24 24" class="carrito__icono" aria-hidden="true">
+    <path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="10" cy="20" r="1.6" fill="currentColor"/>
+    <circle cx="17" cy="20" r="1.6" fill="currentColor"/>
+</svg>
+
+<!-- ================= BARRA DE NAVEGACION =================
+     activo: 'inicio' | 'armar' | 'pedidos'  (resalta el link actual) -->
+<header th:fragment="navbar(activo)" class="navbar">
+    <div class="navbar__inner contenedor">
+
+        <a th:href="@{/}" class="marca" aria-label="Ir al inicio">
+            <svg th:replace="~{fragments/layout :: logo}"></svg>
+            <span class="marca__texto">Sandwichería<br><small>de Miga</small></span>
+        </a>
+
+        <!-- clima compacto: solo aparece si el controller mando los datos -->
+        <div class="clima" th:if="${ciudad != null}">
+            <img th:if="${icono != null}"
+                 th:src="@{'https://openweathermap.org/img/wn/' + ${icono} + '.png'}"
+                 alt="" class="clima__icono" width="40" height="40">
+            <div class="clima__datos">
+                <strong><span th:text="${temperaturaActual}">20</span>°C</strong>
+                <span class="clima__desc">
+                    <span th:text="${ciudad}">Ciudad</span> · <span th:text="${descripcion}">despejado</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- carrito siempre visible en celular (afuera del menu hamburguesa) -->
+        <a th:href="@{/ver-pedidos}" class="carrito carrito--movil" sec:authorize="isAuthenticated()" aria-label="Ver mi carrito">
+            <svg th:replace="~{fragments/layout :: icono-carrito}"></svg>
+            <span class="carrito__cantidad" th:text="${cantidadCarrito} ?: 0">0</span>
+        </a>
+
+        <button class="hamburguesa" type="button" aria-label="Abrir menú"
+                aria-expanded="false" aria-controls="menu-principal">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav id="menu-principal" class="menu">
+            <!-- link de navegacion (solo logueado). Al inicio se vuelve con el logo
+                 y a "mis pedidos" con el carrito, por eso no se repiten aca -->
+            <ul class="menu__links" sec:authorize="isAuthenticated()">
+                <li><a th:href="@{/armar-pedidos}" th:classappend="${activo == 'armar'} ? 'activo'">Armar pedido</a></li>
+            </ul>
+
+            <!-- usuario sin sesion -->
+            <div class="menu__acciones" sec:authorize="!isAuthenticated()">
+                <a th:href="@{/login}" class="boton boton--borde">Ingresar</a>
+                <a th:href="@{/registergmailusing}" class="boton boton--primario">Registrarse</a>
+            </div>
+
+            <!-- usuario logueado -->
+            <div class="menu__acciones" sec:authorize="isAuthenticated()">
+                <span class="usuario">
+                    <span class="usuario__avatar" th:text="${#strings.substring(#authentication.name,0,1).toUpperCase()}">A</span>
+                    <span class="usuario__nombre" th:text="${#authentication.name}">usuario</span>
+                </span>
+
+                <a th:href="@{/ver-pedidos}" class="carrito" aria-label="Ver mi carrito">
+                    <svg th:replace="~{fragments/layout :: icono-carrito}"></svg>
+                    <span class="carrito__texto">Carrito</span>
+                    <!-- cuando el back mande "cantidadCarrito" se muestra solo; si no, 0 -->
+                    <span class="carrito__cantidad" th:text="${cantidadCarrito} ?: 0">0</span>
+                </a>
+
+                <!-- el logout de Spring Security se hace por POST -->
+                <form th:action="@{/logout}" method="post" class="form-logout">
+                    <button type="submit" class="boton boton--salir">Cerrar sesión</button>
+                </form>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- ================= MENU DE CATEGORIAS (paginas de armar pedido) =================
+     activo: 'miga' | 'torta' | 'alfajores' | 'pan' -->
+<nav th:fragment="categorias(activo)" class="categorias" aria-label="Categorías">
+    <a th:href="@{/armar-pedidos/sandwich-miga}" th:classappend="${activo == 'miga'} ? 'activo'">
+        <span aria-hidden="true">🥪</span> Sándwiches de miga
+    </a>
+    <a th:href="@{/armar-pedidos/torta}" th:classappend="${activo == 'torta'} ? 'activo'">
+        <span aria-hidden="true">🎂</span> Tortas
+    </a>
+    <a th:href="@{/armar-pedidos/alfajores}" th:classappend="${activo == 'alfajores'} ? 'activo'">
+        <span aria-hidden="true">🍪</span> Alfajores
+    </a>
+    <a th:href="@{/armar-pedidos/pan}" th:classappend="${activo == 'pan'} ? 'activo'">
+        <span aria-hidden="true">🥖</span> Pan
+    </a>
+</nav>
+
+<!-- ================= PIE DE PAGINA ================= -->
+<footer th:fragment="footer" class="footer">
+    <div class="contenedor footer__inner">
+        <div>
+            <strong class="footer__marca">Sandwichería de Miga</strong>
+            <p>Proyecto hecho desde cero con Java + Spring Boot por Alexander Cl.</p>
+        </div>
+        <ul class="footer__lista">
+            <li>Pedidos online</li>
+            <li>Seguimiento de pedidos</li>
+            <li>Alta de usuario con código de verificación por mail</li>
+        </ul>
+    </div>
+</footer>
+
+</body>
+</html>

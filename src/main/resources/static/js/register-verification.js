@@ -41,7 +41,12 @@ document.addEventListener('DOMContentLoaded', () => {
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ verificationCode: verificationCodeInput.value})
+        // ademas del codigo manda el email del registro (input oculto "email-registro"),
+        // para que el back busque a la persona por email y despues compare el codigo
+        body: JSON.stringify({
+            verificationCode: verificationCodeInput.value,
+            email: document.getElementById('email-registro')?.value || ''
+        })
     })
     .then(async response => {
         if (!response.ok) {

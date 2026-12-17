@@ -1,69 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandwichería de Miga | Inicio</title>
+    <th:block th:replace="~{fragments/layout :: recursos}"></th:block>
     <link rel="stylesheet" th:href="@{/css/index.css}">
-    <title>index</title>
 </head>
 <body>
-    <header>
-        <div class="logo-sanwich">
-            <img src="https://img.freepik.com/vector-premium/vector-diseno-logotipo-sandwich-simple_1594-256.jpg" alt="Logo Empresa">
-        </div>
-        <div class="user" th:if="${#authentication.principal != null}">
-            <p th:text="${#authentication.name}">Nombre Usuario</p>
-        </div>
-        <div class="barra-clima">
-            <div class="data-city">
-                <p>Nombre Ciudad <span th:text="${ciudad}"></span> </p>
-                <p>Descripcion: <span th:text="${descripcion}"></span> </p>
-                <p>Temperatura Actual: <span th:text="${temperaturaActual}"></span> °C Sensación Térmica: <span th:text="${sensacionTermica}"></span> °C</p>
-                <p>Temperatura Mínima: <span th:text="${temperaturaMinima}"></span> °C Temperatura Máxima: <span th:text="${temperaturaMaxima}"></span> °C</p>
-                <p>Viento: <span th:text="${viento}"> </span> km/h </p>
-                <p><span th:text="${icono}"></span></p>
+
+<header th:replace="~{fragments/layout :: navbar('inicio')}"></header>
+
+<main>
+    <!-- ============ BANNER PRINCIPAL ============ -->
+    <section class="hero">
+        <div class="hero__contenido contenedor">
+            <p class="hero__etiqueta">Hecho en el día · Pedidos online</p>
+
+            <h1 class="hero__titulo" sec:authorize="!isAuthenticated()">
+                Sándwiches de miga, tortas y algo más para tu mesa
+            </h1>
+            <h1 class="hero__titulo" sec:authorize="isAuthenticated()">
+                ¡Hola, <span th:text="${#authentication.name}">usuario</span>! ¿Qué pedimos hoy?
+            </h1>
+
+            <p class="hero__texto">
+                Elegí lo que quieras, armá tu pedido en pocos pasos y retiralo fresco.
+            </p>
+
+            <div class="hero__botones" sec:authorize="!isAuthenticated()">
+                <a th:href="@{/registergmailusing}" class="boton boton--primario boton--grande">Crear cuenta para pedir</a>
+                <a th:href="@{/login}" class="boton boton--claro boton--grande">Ya tengo cuenta</a>
+            </div>
+            <div class="hero__botones" sec:authorize="isAuthenticated()">
+                <a th:href="@{/armar-pedidos}" class="boton boton--primario boton--grande">Armar pedido</a>
             </div>
         </div>
-        <div class="carrito-item" th:if="${#authentication.principal != null}">
-            <label>Cantidad:</label>
-            <img width="30" height="30" src="https://img.icons8.com/ios/50/shopping-cart--v1.png" alt="shopping-cart--v1"/>
-        </div>
-        <div class="logout" th:if="${#authentication.principal != null}">
-            <label>Cerrar Sesión</label>
-            <img width="30" height="30" src="https://img.icons8.com/fluency-systems-filled/50/exit.png" alt="exit"/>
-        </div>
-    </header>
-    <main>
-        <div class="armar-pedido">
-            <a href="/armar-pedidos" class="button-pedido"> Armar Pedido</a>
+    </section>
 
-        </div>
-        <div class="ver-pedido">
-            <a href="/ver-pedidos" class="button-ver-pedido"> Ver Pedido</a>
-        </div>
-        <div class="barra-productos">
-            <img src="https://scontent.feze10-1.fna.fbcdn.net/v/t39.30808-6/465146787_8756319044424492_2929219768987064539_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=cf85f3&_nc_ohc=UO_68tS1oZMQ7kNvgGvbUpl&_nc_zt=23&_nc_ht=scontent.feze10-1.fna&_nc_gid=ARCsW9-78rrloc5_Jxc8sAS&oh=00_AYBPYF-rxkpo6274Fa44tGcvdZ6sRvzj_ElnLb4nLLcGLg&oe=6731B350" alt="sanwichemiga">
-            <img src="https://www.nanette.com.ar/wp-content/uploads/2020/06/torta-ok.png" alt="torta">
-            <img src="https://www.nanette.com.ar/wp-content/uploads/2020/07/Alfajor-de-chocolate-1.jpg" alt="alfajores chocolate">
-            <img src="https://www.nanette.com.ar/wp-content/uploads/2020/07/bizcochos-1.jpg" alt="bizcochos grasa">
-            <img src="https://recetinas.com/wp-content/uploads/2019/10/tarta-de-dulce-de-leche.jpg" alt="tarta dulce leche">
-            <img src="https://recetinas.com/wp-content/uploads/2018/04/tarta-de-queso-philadelphia.jpg" alt="tarta pie">
-        </div>
-    </main>
-    <footer>
-        <div class="info-footer">
-            <p>Alexander Cl</p>
-            <label>Esto es un proyecto desde 0 realizado con Java SpringBoot
-                en la que se realizo un sistema de ventas de una Sanwicheria
-                en ella podra:
-                <br>*Pedir pedidos,
-                <br>*Ver los pedidos,
-                <br>*Darse de alta al sistema
-                <br> El pedido de Alta se implemento un codigo token para habilitar al usuario al ingreso del sitio
-            </label>
+    <!-- ============ PRODUCTOS ============ -->
+    <section class="productos contenedor" id="productos">
+        <div class="seccion__encabezado">
+            <h2>Nuestros productos</h2>
+            <p>Todo lo que podés sumar a tu pedido.</p>
         </div>
 
-    </footer>
+        <div class="grilla">
+            <!-- Sandwiches de miga -->
+            <article class="tarjeta">
+                <div class="tarjeta__media tarjeta__media--miga">
+                    <svg viewBox="0 0 200 140" class="tarjeta__ilustracion" aria-hidden="true">
+                        <path d="M30 120 L100 22 L170 120 Z" fill="#FBEBCB" stroke="#C99A5B" stroke-width="5" stroke-linejoin="round"/>
+                        <path d="M44 106 L100 34 L156 106" fill="none" stroke="#F2B8A0" stroke-width="7" stroke-linejoin="round"/>
+                        <path d="M40 112 Q60 100 80 112 T120 112 T160 112" fill="none" stroke="#7DB356" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M52 100 L100 38 L148 100" fill="none" stroke="#F5CB5C" stroke-width="5" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="tarjeta__cuerpo">
+                    <span class="tarjeta__categoria">Clásico de la casa</span>
+                    <h3>Sándwiches de miga</h3>
+                    <p>Simples y triples de jamón y queso, verdura, atún y más. Por docena o por unidad.</p>
+                    <a th:href="@{/armar-pedidos/sandwich-miga}" class="tarjeta__enlace">
+                        <span sec:authorize="isAuthenticated()">Pedir ahora</span>
+                        <span sec:authorize="!isAuthenticated()">Ingresá para pedir</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Tortas -->
+            <article class="tarjeta">
+                <div class="tarjeta__media">
+                    <img src="https://www.nanette.com.ar/wp-content/uploads/2020/06/torta-ok.png"
+                         alt="Torta" loading="lazy">
+                </div>
+                <div class="tarjeta__cuerpo">
+                    <span class="tarjeta__categoria">Para celebrar</span>
+                    <h3>Tortas</h3>
+                    <p>Tortas para cumpleaños y reuniones. Elegí el relleno y el tamaño.</p>
+                    <a th:href="@{/armar-pedidos/torta}" class="tarjeta__enlace">
+                        <span sec:authorize="isAuthenticated()">Pedir ahora</span>
+                        <span sec:authorize="!isAuthenticated()">Ingresá para pedir</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Alfajores -->
+            <article class="tarjeta">
+                <div class="tarjeta__media">
+                    <img src="https://www.nanette.com.ar/wp-content/uploads/2020/07/Alfajor-de-chocolate-1.jpg"
+                         alt="Alfajor de chocolate" loading="lazy">
+                </div>
+                <div class="tarjeta__cuerpo">
+                    <span class="tarjeta__categoria">Dulces</span>
+                    <h3>Alfajores</h3>
+                    <p>De chocolate, maicena y dulce de leche. Ideales para acompañar el mate.</p>
+                    <a th:href="@{/armar-pedidos/alfajores}" class="tarjeta__enlace">
+                        <span sec:authorize="isAuthenticated()">Pedir ahora</span>
+                        <span sec:authorize="!isAuthenticated()">Ingresá para pedir</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Pan -->
+            <article class="tarjeta">
+                <div class="tarjeta__media">
+                    <img src="https://www.nanette.com.ar/wp-content/uploads/2020/07/bizcochos-1.jpg"
+                         alt="Pan y bizcochos" loading="lazy">
+                </div>
+                <div class="tarjeta__cuerpo">
+                    <span class="tarjeta__categoria">Panadería</span>
+                    <h3>Pan</h3>
+                    <p>Pan del día y bizcochos de grasa, recién salidos del horno.</p>
+                    <a th:href="@{/armar-pedidos/pan}" class="tarjeta__enlace">
+                        <span sec:authorize="isAuthenticated()">Pedir ahora</span>
+                        <span sec:authorize="!isAuthenticated()">Ingresá para pedir</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ============ COMO FUNCIONA ============ -->
+    <section class="pasos contenedor">
+        <div class="seccion__encabezado">
+            <h2>¿Cómo pedir?</h2>
+        </div>
+        <ol class="pasos__lista">
+            <li><span class="pasos__numero">1</span><h3>Registrate</h3><p>Creá tu cuenta y validala con el código que te llega por mail.</p></li>
+            <li><span class="pasos__numero">2</span><h3>Armá tu pedido</h3><p>Elegí productos y cantidades desde cualquier dispositivo.</p></li>
+            <li><span class="pasos__numero">3</span><h3>Retiralo</h3><p>Seguí el estado de tu pedido desde "Mis pedidos".</p></li>
+        </ol>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
 </body>
-
 </html>

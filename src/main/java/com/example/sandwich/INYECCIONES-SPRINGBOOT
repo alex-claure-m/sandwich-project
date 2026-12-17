@@ -57,6 +57,8 @@ class Cliente {
 esta es la forma con un ejemplo basico de como SE inyecta dependencias
 -> despues hay chiches como agregar constructores, pero en una misma clase y de ahi llevarlo a la clase CLIENTE
 
+-------------------------------------------------- SPRINBOOOT -------------------------------------------
+
 bueno, esto en SPRINGBOOT cambia un poco, debido a que existen ANOTACIONES que hace que no tengas que andar
 -> instanciando a las clases para poder USARLA en la CLASE CLIENTE
 
@@ -106,7 +108,7 @@ public class Cliente {
 
 ------------------ ESTO ES BASICAMENTE UNA INYECCION DE DPENENDECIAS NORMAL VS SPRINGBOOT ----------------
 
-ahora se vera: como funciona SPRINGBOOT con las INYECCIONES DE DEPENDENCIAS pero CON variables de entorno
+ahora se vera: como funciona SPRINGBOOT con las INYECCIONES DE DEPENDENCIAS pero CON *variables de entorno*
 
 - que es un BEANS?
 El patrón Singleton se utiliza para asegurar que una clase tenga SOLO UNA instancia y
@@ -131,12 +133,29 @@ attribute singlenton2: SinglentonCreate
 method two()}
 etc etc
 
-------
+---------------------------------------------------
 Con los beans de Spring, podemos inyectar un objeto en el contenedor de Spring a través de metadatos mediante
 inversión de control (IoC). En efecto, un objeto puede definir sus dependencias sin crearlas y delegar
 ese trabajo al contenedor de IoC .
 El alcance de un bean define su ciclo de vida y visibilidad.
 
+vamos a entender mejor: QUE ES UN BEAN? -> pertenece a SPRINGBOOT
+-> es objeto justamente gestionado por este, en la que spring se encarga de CREARLO, INYECTARLO y administra ciclo de vida
+- puede ser como INYECCION de depndencias,
+--> esta gestion basicamente es bueno o se potencia MUCHO mas cuando tiene componentes EXTERNOS, fuera de lo que uno programa
+     asi como RETROFIT, o algun service de mi CARPETA -services -
+--> pero eso no quiere decir que no trabaje LOCALMENTE, @bean tambien trabaja o puede trabajar de forma con codigo LOCAL, que uno crea
+* CUANDO trabaje con componentes externos , como algun framework que ya tiene su propia implementacion y yo requiera USARLO
+* necesito primero avisarle a springboot que la clase ppal sera algo de AFUERA, y se pone como ANOTACION @configuration
+* y claro, en @configuration debera tener algun metodo en la que instancie justamente esta clase, y a ese metodo debe tener su @bean
+-- cuando se trabaja localmente se debe tener en cuentas las anotaciones por que no es justamnte @configuration
+* uno seria: @Service - @Component - @Repository
+    que seria @Service? -> es mas para la capa de negocios, ya sea para usar DTO o con @transactional ya que si algo falla en ese @service
+        justamente se retrotrae todo los cambios . o trabajar con @Async
+    que seria @Component -> es el mas generico, basicamente si no pertenece a service o no es un repository
+        pero  que quiera inyectar o instanciar, agregar @component. es bueno para el @Bean
+    que seria @Repository -> el proposito es usar para la persistencia/acceso a los datos, traduce excepciones de jpa/datos
+-------------------------------------------------
 ¿Cuándo usar @Bean?
 Componentes compartidos: Si una clase va a ser utilizada por múltiples partes de tu aplicación,
 	un bean garantiza que todos accedan a la misma instancia, evitando problemas de sincronización y
@@ -183,14 +202,15 @@ Preguntas clave sobre el uso de @Bean:
 
 
 Escenarios comunes donde es apropiado usar @Bean:
-Componentes de infraestructura: Fuentes de datos, gestores de transacciones, clientes HTTP, etc.
-Servicios compartidos: Servicios que son utilizados por múltiples componentes de la aplicación (por ejemplo, un servicio de autenticación).
-Objetos con configuración compleja: Objetos que requieren una configuración inicial extensa.
-Objetos con un ciclo de vida específico: Objetos que necesitan ser inicializados o destruidos de una manera particular.
+*Componentes de infraestructura: Fuentes de datos, gestores de transacciones, clientes HTTP, etc.
+*Servicios compartidos: Servicios que son utilizados por múltiples componentes de la aplicación (por ejemplo, un servicio de autenticación).
+*Objetos con configuración compleja: Objetos que requieren una configuración inicial extensa.
+*Objetos con un ciclo de vida específico: Objetos que necesitan ser inicializados o destruidos de una manera particular.
+
 Escenarios donde no es necesario usar @Bean:
-Objetos locales: Objetos que solo se utilizan dentro de un método o clase.
-Objetos de corta duración: Objetos que se crean y destruyen rápidamente.
-Objetos que no necesitan ser inyectados: Objetos que no son dependencias de otros componentes.
+*Objetos locales: Objetos que solo se utilizan dentro de un método o clase.
+*Objetos de corta duración: Objetos que se crean y destruyen rápidamente.
+*Objetos que no necesitan ser inyectados: Objetos que no son dependencias de otros componentes.
 
 
 Ejemplo para reflexionar:
@@ -212,7 +232,7 @@ DATAZO: PARA EL USO DE VARIOS BEANS
 
 ---------------
 que es un AUTOWIRED?
-es una anotacion tambien de spring, en la que me sirve ahorrar codigo para cuuando requiero usar
+es una anotacion tambien de spring, en la que me sirve ahorrar codigo para cuando requiero usar
 un metodo o metodos de una clase, en vez de instanciar toda la clase de nuevo, con usar autowired
 spring entiende que la clase debe instancairse para cuando se use ese atributo
 
@@ -222,8 +242,7 @@ public class AppConfig {
 @Bean
 public MiServicio miServicio() {
 return new MiServicioImpl();
-
-}
+    }
 }
 
 @Service
@@ -234,7 +253,7 @@ private final MiServicio miServicio;
 public MiServicioCliente(MiServicio miServicio) {
  this.miServicio = miServicio; }
  // Uso de miServicio en métodos...
-}
+    }
 }
 * a diferencia de Bean, que lo que HACE BEAN es instanciar el metodo, o metodos como objeto nuevo
 * autowired LO QUE HACE es traer ese objeto o instanciacion que hubo en otra clase y PRECARGARLO para usar donde se lo requiera

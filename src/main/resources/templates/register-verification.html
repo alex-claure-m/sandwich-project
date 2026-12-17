@@ -1,26 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar cuenta | Sandwichería de Miga</title>
+    <th:block th:replace="~{fragments/layout :: recursos}"></th:block>
     <link rel="stylesheet" th:href="@{/css/register-verification.css}">
     <script th:src="@{/js/register-verification.js}"></script>
-    <title>Verificacion de Codigo</title>
 </head>
 <body>
-    <div class="verification-container" >
-        <form method="post" id="verificationForm" action="/validation-check">
-            <div class="image-container">
-                <img src="https://img.freepik.com/vector-premium/vector-diseno-logotipo-sandwich-simple_1594-256.jpg" alt="Logo Empresa">
-            </div>
-            <label>Código de verificación</label>
-            <p>Por favor, revise su correo e ingrese el codigo proporcionado</p>
-            <input type="text" id="email-resend" name="email-resend" placeholder="Ingrese su Correo" >
-            <input type="text" id="verificationCode" placeholder="Ingrese el Codigo enviado en su casillero" required>
-            <button type="submit" id="confirmButton">Confirmar</button>
-            <div class="timer" id="timer">Reenviar código en 2:00 minutos</div>
-            <button type="button" class="resend-code" id="resendButton">Reenviar código</button>
-        </form>
-    </div>
+<main class="acceso">
+    <aside class="acceso__imagen">
+        <h2>Revisá tu correo</h2>
+        <p>Te enviamos un código de verificación. Copialo y pegalo acá para activar tu cuenta.</p>
+    </aside>
+
+    <section class="acceso__panel">
+        <div class="acceso__caja">
+            <a th:href="@{/}" class="marca" aria-label="Ir al inicio">
+                <svg th:replace="~{fragments/layout :: logo}"></svg>
+                <span class="marca__texto">Sandwichería<br><small>de Miga</small></span>
+            </a>
+
+            <h1>Verificá tu cuenta</h1>
+            <p class="acceso__sub">Paso 2 de 3. Ingresá el código que te llegó por mail.</p>
+
+            <!-- OJO: los id los usa register-verification.js, no cambiarlos -->
+            <form method="post" id="verificationForm" action="/validation-check">
+                <div class="campo">
+                    <label for="verificationCode">Código de verificación</label>
+                    <!-- 4 numeros: el oninput borra todo lo que no sea numero y corta en 4 -->
+                    <input type="text" id="verificationCode" class="codigo"
+                           inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+                           placeholder="0000" autocomplete="one-time-code"
+                           title="Ingresá los 4 números que te llegaron por mail"
+                           oninput="this.value = this.value.replace(/\D/g, '').slice(0, 4)" required>
+                    <span class="campo__ayuda">Son 4 números.</span>
+                </div>
+
+                <!-- email del registro: lo manda el controller con model.addAttribute("email", ...)
+                     y el js lo envia junto con el codigo (ver register-verification.js) -->
+                <input type="hidden" id="email-registro" th:value="${email}">
+
+                <div class="campo">
+                    <input type="email" id="email-resend" name="email-resend" placeholder="Escribí tu correo para reenviar el código">
+                </div>
+
+                <button type="submit" id="confirmButton" class="boton boton--primario boton--grande boton--bloque">Confirmar</button>
+
+                <div class="timer" id="timer">Reenviar código en 0:30 minutos</div>
+
+                <button type="button" class="boton boton--borde boton--bloque resend-code" id="resendButton">Reenviar código</button>
+            </form>
+
+            <p class="acceso__pie"><a th:href="@{/}" class="acceso__volver">← Volver al inicio</a></p>
+        </div>
+    </section>
+</main>
 </body>
 </html>

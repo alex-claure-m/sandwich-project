@@ -13,7 +13,7 @@ public interface TranslateOpenSourceService {
   // de la ruta www.lala.com/nombre?=xxxxx&apellido?=sssss
   //y su funcion de este
   // get seria justamente : call<Object> datos (@Query("nombre" String nombre, @Query("apellido"))
-  @GET("t?client=dict-chrome-ex&sl=auto&tl=en")
+  @GET("t?client=dict-chrome-ex&sl=auto&tl=sp")
   Call<String[][]> traducir (@Query("q") String texto);
 
 }

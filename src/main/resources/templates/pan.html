@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pan | Sandwichería de Miga</title>
+    <th:block th:replace="~{fragments/layout :: recursos}"></th:block>
+    <script th:src="@{/js/tienda.js}" defer></script>
+</head>
+<body>
+
+<header th:replace="~{fragments/layout :: navbar('armar')}"></header>
+
+<main>
+    <!-- encabezado de la pagina -->
+    <section class="encabezado">
+        <div class="contenedor">
+            <p class="encabezado__miga"><a th:href="@{/}">Inicio</a> / <a th:href="@{/armar-pedidos}">Armar pedido</a> / Pan</p>
+            <h1>Pan</h1>
+            <p>Pan del día y bizcochos, recién salidos del horno.</p>
+        </div>
+    </section>
+
+    <div class="contenedor tienda">
+        <!-- menu de categorias (en celular es una fila que se desliza) -->
+        <nav th:replace="~{fragments/layout :: categorias('pan')}"></nav>
+
+        <section class="productos-lista" aria-label="Productos">
+
+            <!-- Pan frances -->
+            <article class="producto">
+                <div class="producto__info">
+                    <h3>Pan francés</h3>
+                    <p>Del día, crocante por fuera y suave por dentro.</p>
+                </div>
+                <div class="producto__opciones">
+                <div class="campo">
+                    <label for="peso-frances">Peso</label>
+                    <select id="peso-frances" class="select">
+                        <option value="250">1/4 kg</option>
+                        <option value="500">1/2 kg</option>
+                        <option value="1000">1 kg</option>
+                        <option value="2000">2 kg</option>
+                    </select>
+                </div>
+                <div class="campo campo--contador">
+                    <span class="campo__titulo">Cantidad</span>
+                    <div class="contador">
+                        <button type="button" data-paso="-1" aria-label="Restar uno">−</button>
+                        <input type="number" id="cantidad-frances" value="1" min="1" max="99" aria-label="Cantidad">
+                        <button type="button" data-paso="1" aria-label="Sumar uno">+</button>
+                    </div>
+                </div>
+                <button type="button" class="boton boton--primario" data-agregar>Agregar</button>
+                </div>
+            </article>
+
+            <!-- Pan casero -->
+            <article class="producto">
+                <div class="producto__info">
+                    <h3>Pan casero</h3>
+                    <p>Hecho con masa madre. Se vende por unidad.</p>
+                </div>
+                <div class="producto__opciones">
+                <div class="campo campo--contador">
+                    <span class="campo__titulo">Unidades</span>
+                    <div class="contador">
+                        <button type="button" data-paso="-1" aria-label="Restar uno">−</button>
+                        <input type="number" id="cantidad-casero" value="1" min="1" max="99" aria-label="Unidades">
+                        <button type="button" data-paso="1" aria-label="Sumar uno">+</button>
+                    </div>
+                </div>
+                <button type="button" class="boton boton--primario" data-agregar>Agregar</button>
+                </div>
+            </article>
+
+            <!-- Bizcochos de grasa -->
+            <article class="producto">
+                <div class="producto__info">
+                    <h3>Bizcochos de grasa</h3>
+                    <p>Los infaltables del mate.</p>
+                </div>
+                <div class="producto__opciones">
+                <div class="campo">
+                    <label for="peso-bizcochos">Peso</label>
+                    <select id="peso-bizcochos" class="select">
+                        <option value="250">1/4 kg</option>
+                        <option value="500">1/2 kg</option>
+                        <option value="1000">1 kg</option>
+                        <option value="2000">2 kg</option>
+                    </select>
+                </div>
+                <div class="campo campo--contador">
+                    <span class="campo__titulo">Cantidad</span>
+                    <div class="contador">
+                        <button type="button" data-paso="-1" aria-label="Restar uno">−</button>
+                        <input type="number" id="cantidad-bizcochos" value="1" min="1" max="99" aria-label="Cantidad">
+                        <button type="button" data-paso="1" aria-label="Sumar uno">+</button>
+                    </div>
+                </div>
+                <button type="button" class="boton boton--primario" data-agregar>Agregar</button>
+                </div>
+            </article>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

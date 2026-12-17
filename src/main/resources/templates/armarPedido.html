@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armar pedido | Sandwichería de Miga</title>
+    <th:block th:replace="~{fragments/layout :: recursos}"></th:block>
+</head>
+<body>
+
+<header th:replace="~{fragments/layout :: navbar('armar')}"></header>
+
+<main>
+    <section class="encabezado">
+        <div class="contenedor">
+            <p class="encabezado__miga"><a th:href="@{/}">Inicio</a> / Armar pedido</p>
+            <h1>¿Qué querés pedir?</h1>
+            <p>Elegí una categoría para ver los productos y sumarlos a tu pedido.</p>
+        </div>
+    </section>
+
+    <section class="seccion">
+        <div class="contenedor grilla">
+            <article class="tarjeta">
+                <div class="tarjeta__media tarjeta__media--miga">
+                    <svg viewBox="0 0 200 140" class="tarjeta__ilustracion" aria-hidden="true">
+                        <path d="M30 120 L100 22 L170 120 Z" fill="#FBEBCB" stroke="#C99A5B" stroke-width="5" stroke-linejoin="round"/>
+                        <path d="M44 106 L100 34 L156 106" fill="none" stroke="#F2B8A0" stroke-width="7" stroke-linejoin="round"/>
+                        <path d="M40 112 Q60 100 80 112 T120 112 T160 112" fill="none" stroke="#7DB356" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M52 100 L100 38 L148 100" fill="none" stroke="#F5CB5C" stroke-width="5" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="tarjeta__cuerpo">
+                    <span class="tarjeta__categoria">Clásico de la casa</span>
+                    <h3>Sándwiches de miga</h3>
+                    <p>Simples y triples, por docena.</p>
+                    <a th:href="@{/armar-pedidos/sandwich-miga}" class="tarjeta__enlace">Ver productos <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <div class="tarjeta__media">
+                    <img src="https://www.nanette.com.ar/wp-content/uploads/2020/06/torta-ok.png" alt="Torta" loading="lazy">
+                </div>
+                <div class="tarjeta__cuerpo">
+                    <span class="tarjeta__categoria">Para celebrar</span>
+                    <h3>Tortas</h3>
+                    <p>Elegí sabor y tamaño.</p>
+                    <a th:href="@{/armar-pedidos/torta}" class="tarjeta__enlace">Ver productos <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <div class="tarjeta__media">
+                    <img src="https://www.nanette.com.ar/wp-content/uploads/2020/07/Alfajor-de-chocolate-1.jpg" alt="Alfajor de chocolate" loading="lazy">
+                </div>
+                <div class="tarjeta__cuerpo">
+                    <span class="tarjeta__categoria">Dulces</span>
+                    <h3>Alfajores</h3>
+                    <p>De chocolate o maicena, por caja.</p>
+                    <a th:href="@{/armar-pedidos/alfajores}" class="tarjeta__enlace">Ver productos <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <div class="tarjeta__media">
+                    <img src="https://www.nanette.com.ar/wp-content/uploads/2020/07/bizcochos-1.jpg" alt="Pan y bizcochos" loading="lazy">
+                </div>
+                <div class="tarjeta__cuerpo">
+                    <span class="tarjeta__categoria">Panadería</span>
+                    <h3>Pan</h3>
+                    <p>Pan del día y bizcochos de grasa.</p>
+                    <a th:href="@{/armar-pedidos/pan}" class="tarjeta__enlace">Ver productos <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

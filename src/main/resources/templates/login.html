@@ -1,26 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" th:href="@{/css/login.css}">
-    <title>Login</title>
+    <title>Ingresar | Sandwichería de Miga</title>
+    <th:block th:replace="~{fragments/layout :: recursos}"></th:block>
 </head>
 <body>
-    <main class="login-container">
-        <div>
-            <img src="https://img.freepik.com/vector-premium/vector-diseno-logotipo-sandwich-simple_1594-256.jpg" alt="Logo Empresa">
-            <form th:action="@{/login}" method="post">
-                <label>Usuario</label>
-                <input type="text" id="username" name="username" required>
+<main class="acceso">
+    <!-- imagen (solo en compu) -->
+    <aside class="acceso__imagen">
+        <h2>Qué bueno verte de nuevo</h2>
+        <p>Ingresá para armar tu pedido de sándwiches de miga, tortas, alfajores y pan.</p>
+    </aside>
 
-                <label>Contraseña</label>
-                <input type="password" id="password" name="password" required>
-                <button type="submit">Iniciar Sesion</button>
-                <p th:if="${error}" th:text="${error}"></p>
-                <p>Si no te encuentras registrado, por favor, <a href="/registergmailusing"> pulse aqui!</a></p>
+    <section class="acceso__panel">
+        <div class="acceso__caja">
+            <a th:href="@{/}" class="marca" aria-label="Ir al inicio">
+                <svg th:replace="~{fragments/layout :: logo}"></svg>
+                <span class="marca__texto">Sandwichería<br><small>de Miga</small></span>
+            </a>
+
+            <h1>Ingresar</h1>
+            <p class="acceso__sub">Usá tu usuario y contraseña.</p>
+
+            <!-- mensajes -->
+            <p class="alerta alerta--error" th:if="${error}" th:text="${error}">Usuario o contraseña incorrectos</p>
+            <p class="alerta alerta--ok" th:if="${param.logout}">Cerraste sesión correctamente.</p>
+
+            <form th:action="@{/login}" method="post">
+                <div class="campo">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+                </div>
+                <div class="campo">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="boton boton--primario boton--grande boton--bloque">Iniciar sesión</button>
             </form>
+
+            <p class="acceso__pie">¿No tenés cuenta? <a th:href="@{/registergmailusing}">Registrate acá</a></p>
+            <p class="acceso__pie"><a th:href="@{/}" class="acceso__volver">← Volver al inicio</a></p>
         </div>
-    </main>
+    </section>
+</main>
 </body>
 </html>

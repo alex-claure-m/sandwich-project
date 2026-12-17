@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis pedidos | Sandwichería de Miga</title>
+    <th:block th:replace="~{fragments/layout :: recursos}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/verPedidos.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/layout :: navbar('pedidos')}"></header>
+
+<main>
+    <section class="encabezado">
+        <div class="contenedor">
+            <p class="encabezado__miga"><a th:href="@{/}">Inicio</a> / Mis pedidos</p>
+            <h1>Mis pedidos</h1>
+            <p>Revisá lo que elegiste antes de confirmar.</p>
+        </div>
+    </section>
+
+    <div class="contenedor pedido">
+        <!-- ===== lista de items =====
+             (por ahora son datos de ejemplo; cuando el back mande el carrito
+              se reemplazan por un th:each) -->
+        <section class="pedido__items" aria-label="Productos del pedido">
+            <article class="item">
+                <div class="item__icono" aria-hidden="true">🥪</div>
+                <div class="item__info">
+                    <h3>Sándwich de jamón y queso</h3>
+                    <p>Precio unitario: $500</p>
+                </div>
+                <div class="item__cantidad">x2</div>
+                <div class="item__total">$1000</div>
+                <button type="button" class="item__eliminar" aria-label="Eliminar sándwich de jamón y queso">✕</button>
+            </article>
+
+            <article class="item">
+                <div class="item__icono" aria-hidden="true">🍪</div>
+                <div class="item__info">
+                    <h3>Alfajor de chocolate</h3>
+                    <p>Precio unitario: $300</p>
+                </div>
+                <div class="item__cantidad">x1</div>
+                <div class="item__total">$300</div>
+                <button type="button" class="item__eliminar" aria-label="Eliminar alfajor de chocolate">✕</button>
+            </article>
+
+            <a th:href="@{/armar-pedidos}" class="pedido__agregar">+ Agregar más productos</a>
+        </section>
+
+        <!-- ===== resumen ===== -->
+        <aside class="resumen">
+            <h2>Resumen</h2>
+            <dl>
+                <div><dt>Subtotal</dt><dd>$1300</dd></div>
+                <div><dt>Impuestos</dt><dd>$200</dd></div>
+                <div class="resumen__total"><dt>Total a pagar</dt><dd>$1500</dd></div>
+            </dl>
+            <button type="button" class="boton boton--primario boton--grande boton--bloque">Confirmar pedido</button>
+            <a th:href="@{/}" class="boton boton--borde boton--bloque">Volver al inicio</a>
+        </aside>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

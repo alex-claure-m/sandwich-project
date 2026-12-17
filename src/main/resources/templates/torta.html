@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tortas | Sandwichería de Miga</title>
+    <th:block th:replace="~{fragments/layout :: recursos}"></th:block>
+    <script th:src="@{/js/tienda.js}" defer></script>
+</head>
+<body>
+
+<header th:replace="~{fragments/layout :: navbar('armar')}"></header>
+
+<main>
+    <!-- encabezado de la pagina -->
+    <section class="encabezado">
+        <div class="contenedor">
+            <p class="encabezado__miga"><a th:href="@{/}">Inicio</a> / <a th:href="@{/armar-pedidos}">Armar pedido</a> / Tortas</p>
+            <h1>Tortas</h1>
+            <p>Para cumpleaños y reuniones. Elegí el tamaño.</p>
+        </div>
+    </section>
+
+    <div class="contenedor tienda">
+        <!-- menu de categorias (en celular es una fila que se desliza) -->
+        <nav th:replace="~{fragments/layout :: categorias('torta')}"></nav>
+
+        <section class="productos-lista" aria-label="Productos">
+
+            <!-- Torta de chocolate -->
+            <article class="producto">
+                <div class="producto__info">
+                    <h3>Torta de chocolate</h3>
+                    <p>Bizcochuelo de chocolate con dulce de leche y merengue.</p>
+                </div>
+                <div class="producto__opciones">
+                <div class="campo">
+                    <label for="tamanio-chocolate">Tamaño</label>
+                    <select id="tamanio-chocolate" class="select">
+                        <option value="chica">Chica (8 porciones)</option>
+                        <option value="mediana">Mediana (12 porciones)</option>
+                        <option value="grande">Grande (20 porciones)</option>
+                    </select>
+                </div>
+                <div class="campo campo--contador">
+                    <span class="campo__titulo">Cantidad</span>
+                    <div class="contador">
+                        <button type="button" data-paso="-1" aria-label="Restar uno">−</button>
+                        <input type="number" id="cantidad-chocolate" value="1" min="1" max="99" aria-label="Cantidad">
+                        <button type="button" data-paso="1" aria-label="Sumar uno">+</button>
+                    </div>
+                </div>
+                <button type="button" class="boton boton--primario" data-agregar>Agregar</button>
+                </div>
+            </article>
+
+            <!-- Torta de frutilla -->
+            <article class="producto">
+                <div class="producto__info">
+                    <h3>Torta de frutilla</h3>
+                    <p>Bizcochuelo de vainilla, crema y frutillas frescas.</p>
+                </div>
+                <div class="producto__opciones">
+                <div class="campo">
+                    <label for="tamanio-frutilla">Tamaño</label>
+                    <select id="tamanio-frutilla" class="select">
+                        <option value="chica">Chica (8 porciones)</option>
+                        <option value="mediana">Mediana (12 porciones)</option>
+                        <option value="grande">Grande (20 porciones)</option>
+                    </select>
+                </div>
+                <div class="campo campo--contador">
+                    <span class="campo__titulo">Cantidad</span>
+                    <div class="contador">
+                        <button type="button" data-paso="-1" aria-label="Restar uno">−</button>
+                        <input type="number" id="cantidad-frutilla" value="1" min="1" max="99" aria-label="Cantidad">
+                        <button type="button" data-paso="1" aria-label="Sumar uno">+</button>
+                    </div>
+                </div>
+                <button type="button" class="boton boton--primario" data-agregar>Agregar</button>
+                </div>
+            </article>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

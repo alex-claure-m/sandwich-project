@@ -22,7 +22,7 @@ public class TestTraductorApi {
 
   @Test
   public void devolveTraduccion() throws IOException {
-    String hola = servicioTraduccion.translaterText("hola a todos");
+    String hola = servicioTraduccion.translaterText("puto el que lee, celmira tita");
     System.out.println("EL NOMBRE QUE PAIS QUE BUSCO: " + hola);
     assertEquals("hello everyone", hola);
   }

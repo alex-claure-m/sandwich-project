@@ -2,18 +2,27 @@
 --------------------------------------------------------
 Resumen de Funcionalidad
 @ModelAttribute:
-Funciona como un objeto: Toma todos los datos del formulario y los mapea a un objeto completo (como un DTO o una entidad).
-Conveniencia: Ideal para formularios complejos donde se necesita capturar múltiples campos y trabajar con ellos como un solo objeto.
-Ejemplo: Si tienes un formulario con varios campos (nombre, apellido, email, etc.), puedes usar @ModelAttribute para recibir todos esos campos en un solo objeto.
+Funciona como un objeto: Toma todos los datos del formulario y
+    los mapea a un objeto completo (como un DTO o una entidad).
+Conveniencia: Ideal para formularios complejos donde se necesita
+    capturar múltiples campos y trabajar con ellos como un solo objeto.
+Ejemplo: Si tienes un formulario con varios campos
+    (nombre, apellido, email, etc.), puedes usar @ModelAttribute para
+    recibir todos esos campos en un solo objeto.
+
 @RequestParam:
-Funciona como parámetros individuales: Permite extraer solo los parámetros específicos que necesitas de la solicitud.
-Flexibilidad: Útil cuando solo necesitas uno o unos pocos valores de la solicitud y no quieres crear un objeto completo.
-Ejemplo: Si solo necesitas el nombre y el email de un formulario, puedes usar @RequestParam para obtener solo esos dos valores.
+Funciona como parámetros individuales: Permite extraer solo los parámetros
+    específicos que necesitas de la solicitud.
+Flexibilidad: Útil cuando solo necesitas uno o unos pocos valores
+    de la solicitud y no quieres crear un objeto completo.
+Ejemplo: Si solo necesitas el nombre y el email de un formulario,
+    puedes usar @RequestParam para obtener solo esos dos valores.
+
 Comparación Visual
-| Característica | @ModelAttribute                                          | @RequestParam |
-| Mapeo         | Mapea un objeto completo                                  | Extrae parámetros individuales |
-| Uso típico    | Formularios complejos                                     | Parámetros específicos |
-| Ejemplo de uso| public String register(@ModelAttribute RegisterDTO dto)   | public String register(@RequestParam String name) |
+| Característica | @ModelAttribute                                           | @RequestParam |
+| Mapeo          | Mapea un objeto completo                                  | Extrae parámetros individuales |
+| Uso típico     | Formularios complejos                                     | Parámetros específicos |
+| Ejemplo de uso | public String register(@ModelAttribute RegisterDTO dto)   | public String register(@RequestParam String name) |
 
 Conclusión
 Ambos se utilizan para manejar datos de solicitudes en Spring,
@@ -24,14 +33,14 @@ Si necesitas un objeto completo, @ModelAttribute es la mejor opción.
 Si solo necesitas unos pocos valores, @RequestParam es más adecuado.
 
 -- y aca vamos con las estructuras que dependen
-* primero que nada hay formas de poder usar estas etiquetas
+* primero que nada: hay formas de poder usar estas etiquetas
  -> me refiero a @requestParam o @ModelAttribute a la hora de como usar sus datos que recibe el backend.
  -> existe formas de representar tambien como lo queres RECIBIR al backend
  --> una forma de representarlo es en JSON, es una objeto en si, que toma todos los datos y lo convierte en objeto JSON
 * se lo asocia al programador con el uso exhauto con api-rest
 * pero no solo eso, sino tambien puede recibirlo como tipo de dato segun este en el html, sin pasar por un JSON
 * tambien existe otra forma de como recibirlo, por xml (x ejemplo, que no lo uso)
-* pero bueno. si decido recibir un objeto completo si necesidad de que me lo devuelva como objeto
+* pero bueno. si decido recibir un objeto completo sin necesidad de que me lo devuelva como objeto
 --------------------------- MODEL ATTRIBUJE + SRPING (return HTML) -----------------------------
     -> uso ModelAttribute, que a todos los datos que ingrrese por post, lo devuelve con su tipo (no pasa por json)
         @Controller
@@ -54,8 +63,9 @@ Si solo necesitas unos pocos valores, @RequestParam es más adecuado.
             <input type="password" name="password" placeholder="Password" required />
             <button type="submit">Login</button>
         </form>
--------------------------------  MODEL ATTRIBUTE + JSON ? => MODELATTRIBUTE NO TRABAJA CON JSON --------------------------------
+-------------------------------  MODEL ATTRIBUTE + JSON ? => NO!! - MODELATTRIBUTE NO TRABAJA CON JSON --------------------------------
    * NO TRABJA CON JSON modelAttribute, lo que hace mas bien , es trabajar o mapear en FORMDATA
+   * para laburar entre pases del HTML al BACKEND! de un FORMULARIO WEB
     @Controller
     public class LoginController {
 
@@ -111,7 +121,12 @@ Si solo necesitas unos pocos valores, @RequestParam es más adecuado.
     ** si esos datos solamente es una validacion simple y donde es la relacion entre java-html sin necesidad de que haya
     ** dinamismo en el front, osea SIN AGREGAR UN JS , entonces puedo TRABAJAR SIN JSON
     --------- Y ACA ES EL USO DE REQUESTPARAM por cada valor , sin JS, solo trabajando con SPRING
-    ----------------------- REQUEST PARAM + SPRING (return un HTML)-----------------------------------
+
+    ----------------------- REQUEST PARAM + SPRING (NO regresa un HTML - pero se acopla mucho con datos SUELTOS)-----------------------------------
+    * si quiero trabajar con datos sueltos, NO SENSIBLES, es bueno esta anotacion,
+    * en la url te marcara los datos que estas pasando al backend
+    * por ejemplo ..localhost:/name=Alex&&username=tito ...
+    * este ejemplo de abajo esta tomado  de chatgpt es solo demostrativo, pero trabaja con loggin y no es buena idea esto!
     @Controller
     public class LoginController {
 
@@ -149,6 +164,20 @@ Si solo necesitas unos pocos valores, @RequestParam es más adecuado.
     - pero recorda que el objeto JSON no puede lleguar asi nomas desde el html, tiene que pasar por un JS
     - este JS encapsula los datos que esta en el HTML EN UN JSON
     - y recorda que al encapsularlo, se lo guarda en un HASHMAP y puedo hacer una respuesta para que lo tome JS
+    -(update: esto es mas bien tambien si uno quiere trabjar puramente con API
+        podes trabajar con JSON por que es un objeto, osea que tambien podes trabajar con un back + js + front
+        pero le sacas mas potencial si uno trabaja solo con API.
+        trabaja con un conjunto de datos que se transforma en objeto. NO CON DATOS INDIVIDUALES
+        IDEAL para trabajar con js - postman, etc
+    - )
+    -(update fix: sive para cuando del FRONTEND me llega , mediante JS , objetos para el backend )
+
+
+    -(UPDATE2: RESTCONTROLER --- verlo como SALIDA DEL BACK HACIA EL FRONTEND ---
+        - el restController basicamente sirve para cuando este trabajando el backend
+        devuelva el OBJETO , en formato json, al front, o mejor dicho al JS que es el intermediario entre el frontend y el back
+        - puedo cambiarlo por @Controller, pero el CONTROLLER sirve mas que nada para trabajar con VISTAS que devolvera VISTAS
+        - en ESTE EJEMPLO:
 
     @RestController OR CONTROLLER
     public class LoginController {
@@ -168,6 +197,11 @@ Si solo necesitas unos pocos valores, @RequestParam es más adecuado.
             return response; // Devuelve JSON al frontend
         }
     }
+    - lo que hace es que al recibir UN OBJETO MEDIANTE @REQUESTBODY - en el metodo se decide realizar algunos cambios o verificaciones
+    - y una vez verificado, hay un return RESPONSE
+    - y lo que hace es devolverle al JS el mismo objeto y esto se hace mediante el @RESTCONTROLLER
+    ------------------------------------------------ y que hace JS ?? -------------------------------------------------
+
     - y con este JS, es su formato para que le lleguen encapsular los datos del HTML y como se los pasa al BACK
     - y tiene un then(data=> ---) por que maneja luego los mensajes que envia el back hacia el front pasando por JS
 
@@ -216,7 +250,12 @@ Si solo necesitas unos pocos valores, @RequestParam es más adecuado.
     - recorda que lo que hace request param es que te lleguen ALGUNOS datos desde el HTML, sin pasar por JSON
     pero yo puedo hacer que trabaje esos datos como JSON  y devolver un JSON
 
-    @RestController or CONTROLLER + RESPONSEBODY -- esto es mas para una API en si
+    -UPDATE2:
+    -- OTRA FORMA DE VERLO: es lo mismo que RESTCONTROLLER
+    -- lo que hace es convertir los datos que se trabajo en el metodo a Json para ser devuelto a JS
+    -- y restController tiene dentro a responsebody
+
+    @RestController or (CONTROLLER + RESPONSEBODY )-- esto es mas para una API en si
     @RequestMapping("/api")
     public class UserController {
 
