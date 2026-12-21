@@ -3,12 +3,11 @@ package com.example.sandwich.domain.compra;
 import com.example.sandwich.domain.PersistenceId;
 import com.example.sandwich.domain.productos.Producto;
 import com.example.sandwich.domain.productos.Variante;
-import jakarta.persistence.Entity;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.math.BigDecimal;
 
 
 @Entity
@@ -54,9 +53,31 @@ public class Item extends PersistenceId {
   //2026, como ya deja de apuntar a producto en si, va a ser itemVariable de producto
   // xq seran estas las que tendra los precios
 
-
+  // ESTA VARIANTE , seria justamente la presentacion del producto.
+  // sea 1/2kg con su PRECIO. o x12 con sus precio o x24 y su precio, etc
   @ManyToOne
   @JoinColumn(name ="variante_id")
   private Variante variante;
+
+  //la idea es que no sea enum por que se va a tener que desplegar todo el proyecto de nuevo ante nuevos sabores
+  // un string ofrece mejor, ahora. el item solo tendra un sabor en si
+  // y por que por aca?? -> por que los sabores en si PODRIA no ser algo del producto perse, es un AGREGADO externo
+  // que el cliente puede aprovechar y añadir (CLAVE!)
+  // (como ademas ... esto no tiene comportamientos, ya que no tiene un precio propio o alguna regla propia x cada sabor..
+  // // es mas interesante que justamente se mantenga como string y no CREAR una CLASE SABOR , que, recorda,
+  // un SABOR para que sea CLASE es por que tiene COMPORTAMIENTO)
+  @Column(name="sabor")
+  private String sabor;
+
+  @Column(name="cantidad")
+  private int cantidad;
+
+  @Column(name="precio_unitario", precision = 10, scale = 2)
+  private BigDecimal precioUnitario;
+
+  public BigDecimal getSubtotal(){
+    return this.getPrecioUnitario().multiply(BigDecimal.valueOf(cantidad));
+  }
+
 }
 
