@@ -3,6 +3,7 @@ package com.example.sandwich.domain.compra;
 import com.example.sandwich.domain.PersistenceId;
 import com.example.sandwich.domain.clients.Persona;
 import com.example.sandwich.domain.clients.Usuario;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
@@ -23,7 +24,11 @@ public class Comprador extends PersistenceId {
 
   private String medioDePago; //bueno, no hay implementacion de esto
 
-  @OneToOne
+  /*
+  * 2026
+  * EN CAMBIO, el comprador esta INTEGRAMENTE ligado con un cliente por es es UN CLIENTE
+  * y si es un CLIENTE, entonces debe conocer al CARRITO*/
+  @OneToOne(cascade = CascadeType.ALL)
   @JoinColumn(name="carrito_id", referencedColumnName = "id")
   private Carrito carritoCompras;
 }

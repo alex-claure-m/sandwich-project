@@ -38,10 +38,11 @@ public class Item extends PersistenceId {
   // recorda que el name  de @JoinColumn es como vas a llamar la columna -> si tenes dudas no isntancies
   // carrito necesita conocer al Item? ->
 
+  /*
   @ManyToOne
   @JoinColumn(name="carrito_id")
 	private Carrito unCarritoPorComprador;
-/*
+
   //un item es la referencia a un producto en particular, si no estuviese ITEM la relacion seria entree
   // producto - carrito -> y un producto puede estar en muchos carritos de compras y un carrito de compras tien emuchos productos
   // entonces item rompe esa relacion y aparece en el medio en la que : un producto puede estar ne muchos items
@@ -50,7 +51,7 @@ public class Item extends PersistenceId {
   // pero un ITEM en realidad responde a un producto en si, entonces no es MANY-To-One , sino ONEtoONE
   private Producto producto;
 */
-  //2026, como ya deja de apuntar a producto en si, va a ser itemVariable de producto
+  //====>2026, como ya deja de apuntar a producto en si, va a ser itemVariable de producto
   // xq seran estas las que tendra los precios
 
   // ESTA VARIANTE , seria justamente la presentacion del producto.
