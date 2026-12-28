@@ -64,4 +64,13 @@ public class Producto extends PersistenceId {
     v.setProducto(this);
     variantes.add(v);
   }
+  // justamente como torta y pan no tiene SABOR perce, debo forzar al sistema a que si no hay sabores a elegir
+  // se guarde en la bbdd. esto es para que el SERVICE lo use para cuando no hay SABOR FIJADO
+  // y de ahi se va a rellenar o crear un OBJETO en la TABLA DE DATOS con el molde de PRODUCTO
+  public boolean ofreceSabor(String sabor) {
+    if (sabores.isEmpty()) {
+      return sabor == null;          // sin sabores: solo vale "no elegir ninguno"
+    }
+    return sabores.contains(sabor);  // con sabores: tiene que estar en la lista
+  }
 }
