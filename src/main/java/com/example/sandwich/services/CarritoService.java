@@ -7,8 +7,13 @@ import com.example.sandwich.domain.productos.Variante;
 import com.example.sandwich.repository.CompradorRepository;
 import com.example.sandwich.repository.UsuarioRepository;
 import com.example.sandwich.repository.VarianteRepository;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.Optional;
 
@@ -69,4 +74,5 @@ public class CarritoService {
     // 4. la regla de "como se agrega" la sabe el Carrito (capa de dominio)
     carritoDe(username).agregar(variante, sabor, cantidad);
   }
+
 }
